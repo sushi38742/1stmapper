@@ -1,0 +1,411 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0f1117;
+  color: #e8eaf0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Header */
+.app-header {
+  margin-bottom: 40px;
+}
+
+.app-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* CSV section */
+.csv-section {
+  background: #161b27;
+  border: 1px solid #252d3d;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+
+.csv-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex: 1;
+}
+
+.conn-count {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #6b7280;
+}
+
+.upload-btn {
+  background: #1e2636;
+  border: 1px solid #2e3a50;
+  color: #9ca3af;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.upload-btn:hover {
+  background: #2a3347;
+  color: #e8eaf0;
+}
+
+.csv-hint {
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.csv-hint code {
+  background: #1e2636;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.error-text {
+  font-size: 13px;
+  color: #f87171;
+  margin-top: 8px;
+}
+
+.source-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1e2636;
+  border: 1px solid #2e3a50;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 13px;
+  color: #d1d5db;
+}
+
+.chip-remove {
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+  transition: color 0.15s;
+}
+
+.chip-remove:hover {
+  color: #f87171;
+}
+
+/* Search */
+.search-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.search-wrapper {
+  flex: 1;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  background: #161b27;
+  border: 1px solid #252d3d;
+  border-radius: 8px;
+  padding: 12px 40px 12px 16px;
+  font-size: 15px;
+  color: #e8eaf0;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.search-input::placeholder {
+  color: #4b5563;
+}
+
+.search-input:focus {
+  border-color: #3b82f6;
+}
+
+.ac-spinner {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border: 2px solid #2e3a50;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #161b27;
+  border: 1px solid #252d3d;
+  border-radius: 8px;
+  list-style: none;
+  z-index: 100;
+  overflow: hidden;
+  max-height: 360px;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.dropdown-item:hover {
+  background: #1e2636;
+}
+
+.org-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.org-name {
+  font-size: 14px;
+  color: #e8eaf0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.org-domain {
+  font-size: 12px;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.search-btn {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.search-btn:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.search-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Error */
+.error-banner {
+  background: #2d1515;
+  border: 1px solid #7f1d1d;
+  color: #fca5a5;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Loading */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 60px 0;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #1e2636;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Results */
+.results {
+  margin-top: 8px;
+}
+
+.results-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.results-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.employee-count {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.match-summary {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 28px;
+}
+
+.match-summary strong {
+  color: #e8eaf0;
+}
+
+.no-results {
+  background: #161b27;
+  border: 1px solid #252d3d;
+  border-radius: 10px;
+  padding: 40px;
+  text-align: center;
+  color: #4b5563;
+  font-size: 15px;
+}
+
+.match-group {
+  margin-bottom: 32px;
+}
+
+.group-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+}
+
+.confirmed-label {
+  color: #34d399;
+}
+
+.possible-label {
+  color: #fbbf24;
+}
+
+.cards {
+  display: grid;
+  gap: 10px;
+}
+
+.card {
+  background: #161b27;
+  border-radius: 8px;
+  padding: 16px 18px;
+  border-left: 3px solid transparent;
+}
+
+.card-confirmed {
+  border-left-color: #34d399;
+}
+
+.card-possible {
+  border-left-color: #fbbf24;
+}
+
+.card-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e8eaf0;
+  margin-bottom: 3px;
+}
+
+.card-title {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+.card-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.source-badge {
+  background: #1e2636;
+  border: 1px solid #2e3a50;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.possible-label {
+  font-size: 12px;
+  color: #fbbf24;
+  margin-top: 8px;
+}
